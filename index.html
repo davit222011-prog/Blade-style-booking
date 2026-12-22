@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLADE & STYLE — ონლაინ ჯავშანი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ნავიგაცია -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">BLADE<span>&STYLE</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">სერვისები</a></li>
+        <li><a href="#booking">დაჯავშნა</a></li>
+        <li><a href="#contact">კონტაქტი</a></li>
+      </ul>
+      <a href="#booking" class="btn-nav">დაჯავშნე ვიზიტი</a>
+    </div>
+  </nav>
+
+  <!-- მთავარი Hero სექცია -->
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">ქუთაისი • თანამედროვე ბარბერშოპი</span>
+      <h1>შენი სტილი, შენი დრო — <br /><span>რიგების გარეშე.</span></h1>
+      <p>აირჩიე სასურველი სერვისი, თავისუფალი საათი და დაჯავშნე ვიზიტი სულ რაღაც 10 წამში.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn-gold">ვიზიტის დაჯავშნა</a>
+        <a href="#services" class="btn-outline">სერვისების ნახვა</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- სერვისები -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>ჩვენი სერვისები</h2>
+        <p>დააჭირე სასურველ სერვისს, რომ ავტომატურად აირჩიო ჯავშანში</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" data-service="თმის შეჭრა (30₾)">
+          <div class="service-top">
+            <h3>თმის შეჭრა</h3>
+            <span class="price">30₾</span>
+          </div>
+          <p>კლასიკური ან თანამედროვე სტილი, თავის დაბანა და დავარცხნა.</p>
+          <span class="duration">⏱ 45 წთ</span>
+        </div>
+
+        <div class="service-card" data-service="წვერის გასწორება (20₾)">
+          <div class="service-top">
+            <h3>წვერის გასწორება</h3>
+            <span class="price">20₾</span>
+          </div>
+          <p>კონტურის დამუშავება, ცხელი პირსახოცი და მოვლის ზეთი.</p>
+          <span class="duration">⏱ 30 წთ</span>
+        </div>
+
+        <div class="service-card" data-service="თმა + წვერი კომბო (45₾)">
+          <div class="service-top">
+            <h3>თმა + წვერი კომბო</h3>
+            <span class="price">45₾</span>
+          </div>
+          <p>სრული პაკეტი მათთვის, ვისაც იდეალური შედეგი სურს.</p>
+          <span class="duration">⏱ 60 წთ</span>
+        </div>
+
+        <div class="service-card" data-service="კონსულტაცია (უფასო)">
+          <div class="service-top">
+            <h3>კონსულტაცია</h3>
+            <span class="price">უფასო</span>
+          </div>
+          <p>სახის ფორმისა და თმის ტიპის მიხედვით სტილის შერჩევა.</p>
+          <span class="duration">⏱ 15 წთ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ჯავშნის სექცია -->
+  <section id="booking" class="section section-dark">
+    <div class="container booking-grid">
+      <!-- ფორმა -->
+      <div class="card">
+        <h2>ახალი ჯავშანი</h2>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="service">სერვისი</label>
+            <select id="service" required>
+              <option value="თმის შეჭრა (30₾)">თმის შეჭრა — 30₾</option>
+              <option value="წვერის გასწორება (20₾)">წვერის გასწორება — 20₾</option>
+              <option value="თმა + წვერი კომბო (45₾)">თმა + წვერი კომბო — 45₾</option>
+              <option value="კონსულტაცია (უფასო)">კონსულტაცია — უფასო</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="date">თარიღი</label>
+            <input type="date" id="date" required />
+            <small id="selectedDateLabel" class="helper-text"></small>
+          </div>
+
+          <div class="field">
+            <label>თავისუფალი საათები</label>
+            <div id="timeSlots" class="slots"></div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="name">სახელი</label>
+              <input type="text" id="name" placeholder="მაგ: დავითი" required />
+            </div>
+            <div class="field">
+              <label for="phone">ტელეფონი</label>
+              <input type="tel" id="phone" placeholder="599 12 34 56" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gold full-width">დაჯავშნა</button>
+          <p id="message" class="message"></p>
+        </form>
+      </div>
+
+      <!-- ჩემი ჯავშნები -->
+      <div class="card">
+        <h2>ჩემი ჯავშნები</h2>
+        <div id="bookingsList" class="bookings-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / კონტაქტი -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="logo">BLADE<span>&STYLE</span></h3>
+        <p>პროფესიონალური მოვლა და თანამედროვე სტილი შენს ქალაქში.</p>
+      </div>
+      <div>
+        <h4>მისამართი & საათები</h4>
+        <p>📍 ქუთაისი, ცენტრალური მოედანი №12</p>
+        <p>🕒 ყოველდღე: 10:00 — 18:00</p>
+      </div>
+      <div>
+        <h4>კონტაქტი</h4>
+        <p>📞 +995 599 12 34 56</p>
+        <a href="https://wa.me/995599123456" target="_blank" class="whatsapp-link">მოგვწერე WhatsApp-ზე</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 BLADE & STYLE — შექმნილია პორტფოლიოსთვის
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
